@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Bean Roasters | Specialty Coffee & Artisan Bakery</title>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Custom Tailwind Palette & Typography Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            espresso: {
+              950: '#1C120D',
+              900: '#2C1E16',
+              800: '#3E2B20',
+              700: '#543B2D',
+            },
+            cream: {
+              50: '#FDFBF7',
+              100: '#FAF6F0',
+              200: '#F2E9DC',
+              300: '#E5D5BE',
+            },
+            caramel: {
+              400: '#DC9666',
+              500: '#C87D4B',
+              600: '#B06737',
+              700: '#8F5027',
+            },
+            sage: {
+              100: '#E6ECE7',
+              500: '#6D8572',
+              600: '#5C7260',
+              700: '#495C4C',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cream-100 text-espresso-900 antialiased selection:bg-caramel-500 selection:text-white">
+
+  <!-- =====================================================================
+       1. STICKY NAVIGATION BAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-cream-50/95 backdrop-blur-md border-b border-cream-300/70 shadow-sm transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        
+        <!-- Brand Logo with Custom Inline SVG Coffee Cup Icon -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-espresso-900 text-cream-100 flex items-center justify-center shadow-md group-hover:bg-caramel-600 transition-colors">
+            <svg viewBox="0 0 32 32" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Steam wisps -->
+              <path d="M11 6C11 4.5 12.5 4 12.5 2.5" stroke="#DC9666" stroke-width="2" stroke-linecap="round"/>
+              <path d="M16 5C16 3.5 17.5 3 17.5 1.5" stroke="#DC9666" stroke-width="2" stroke-linecap="round"/>
+              <!-- Cup body -->
+              <path d="M6 11H21V18C21 22.4183 17.4183 26 13 26H14C9.58172 26 6 22.4183 6 18V11Z" fill="#FAF6F0"/>
+              <!-- Cup handle -->
+              <path d="M21 13H23.5C25.433 13 27 14.567 27 16.5C27 18.433 25.433 20 23.5 20H21" stroke="#FAF6F0" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Saucer -->
+              <path d="M4 28.5H23" stroke="#C87D4B" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif font-bold text-xl tracking-tight text-espresso-900 block leading-none">
+              Velvet Bean
+            </span>
+            <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-caramel-600">
+              Roasters & Bakery
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#home" class="text-sm font-semibold text-espresso-700 hover:text-caramel-600 transition-colors">Home</a>
+          <a href="#about" class="text-sm font-semibold text-espresso-700 hover:text-caramel-600 transition-colors">About Us</a>
+          <a href="#menu" class="text-sm font-semibold text-espresso-700 hover:text-caramel-600 transition-colors">Menu & Services</a>
+          <a href="#catering" class="text-sm font-semibold text-espresso-700 hover:text-caramel-600 transition-colors">Catering</a>
+          <a href="#contact" class="text-sm font-semibold text-espresso-700 hover:text-caramel-600 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop CTA Button -->
+        <div class="hidden md:flex items-center gap-3">
+          <a href="#contact" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-espresso-900 hover:bg-caramel-600 text-cream-50 font-semibold text-sm shadow-sm transition-all">
+            Book a Table
+            <i class="fa-solid fa-mug-hot ml-2 text-xs text-caramel-400"></i>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-3 rounded-xl text-espresso-900 hover:bg-cream-200 focus:outline-none transition-colors">
+          <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Hamburger Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-cream-300 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+      <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-espresso-800 hover:bg-cream-200">Home</a>
+      <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-espresso-800 hover:bg-cream-200">About Us</a>
+      <a href="#menu" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-espresso-800 hover:bg-cream-200">Menu & Services</a>
+      <a href="#catering" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-espresso-800 hover:bg-cream-200">Catering</a>
+      <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-espresso-800 hover:bg-cream-200">Contact</a>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-link block w-full text-center px-5 py-3.5 rounded-xl bg-espresso-900 text-cream-50 font-semibold shadow-sm">
+          Reserve Your Table
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION
+       ===================================================================== -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-b from-cream-200/60 via-cream-100 to-cream-50 pt-12 pb-20 lg:pt-20 lg:pb-28">
+    <!-- Decorative Ambient Orbs -->
+    <div class="absolute top-0 right-0 -translate-y-16 translate-x-1/4 w-96 h-96 bg-caramel-400/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-96 h-96 bg-sage-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Content Column -->
+        <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-cream-50 border border-cream-300 shadow-sm text-espresso-800 text-xs sm:text-sm font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-sage-600 animate-pulse"></span>
+            Small-Batch Roastery & Sourdough Bakery • Chennai
+          </div>
+
+          <h1 class="font-serif font-extrabold text-4xl sm:text-5xl lg:text-6xl text-espresso-900 tracking-tight leading-[1.12]">
+            Crafted by Fire, <span class="italic text-caramel-600">Poured with Soul.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-espresso-700 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Experience ethically sourced single-origin Indian specialty coffees roasted in micro-lots every morning, paired with naturally leavened sourdough pastries warm from our deck oven.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-2xl bg-espresso-900 hover:bg-caramel-600 text-cream-50 font-semibold text-base shadow-lg shadow-espresso-900/15 hover:-translate-y-0.5 transition-all">
+              Explore Menu
+              <i class="fa-solid fa-arrow-right ml-2.5 text-sm"></i>
+            </a>
+            <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-2xl bg-cream-50 hover:bg-cream-200 text-espresso-900 border border-cream-300 font-semibold text-base shadow-sm hover:-translate-y-0.5 transition-all">
+              Book a Table
+              <i class="fa-regular fa-calendar-check ml-2.5 text-caramel-600"></i>
+            </a>
+          </div>
+
+          <!-- Trust Highlights -->
+          <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-espresso-700 font-medium">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-seedling text-sage-600"></i>
+              <span>100% Single-Origin Beans</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-bread-slice text-caramel-600"></i>
+              <span>Freshly Baked Daily</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-wifi text-espresso-800"></i>
+              <span>Free Co-Working Wi-Fi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Custom SVG Coffee & Pastry Visual Showcase -->
+        <div class="lg:col-span-5">
+          <div class="bg-cream-50 p-4 sm:p-5 rounded-3xl shadow-xl border border-cream-300/80">
+            <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-espresso-900 via-espresso-800 to-caramel-700 aspect-[4/3] relative flex items-center justify-center p-6">
+              <!-- Custom Inline SVG Illustration: Pour-over Carafe, Latte Cup & Croissant -->
+              <svg viewBox="0 0 420 310" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <!-- Warm Glowing Sun / Roaster Halo -->
+                <circle cx="215" cy="145" r="105" fill="#C87D4B" fill-opacity="0.22" />
+                <circle cx="215" cy="145" r="74" fill="#DC9666" fill-opacity="0.25" />
+
+                <!-- Rising Aroma Steam Lines -->
+                <path d="M150 118 C142 98, 162 88, 152 68" stroke="#FAF6F0" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.75"/>
+                <path d="M175 112 C167 92, 187 82, 177 62" stroke="#DC9666" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.85"/>
+                <path d="M200 120 C192 100, 212 90, 202 70" stroke="#FAF6F0" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+
+                <!-- Wooden Café Table Surface -->
+                <rect x="20" y="235" width="380" height="14" rx="7" fill="#543B2D" />
+                <rect x="45" y="249" width="330" height="8" rx="4" fill="#2C1E16" />
+
+                <!-- Ceramic Latte Cup (Left-Center) -->
+                <path d="M115 145 H225 V192 C225 216 205 232 170 232 C135 232 115 216 115 192 Z" fill="#FAF6F0" />
+                <!-- Cup Handle -->
+                <path d="M225 158 H242 C254 158 262 167 262 179 C262 191 254 200 242 200 H225" stroke="#FAF6F0" stroke-width="7" stroke-linecap="round" fill="none"/>
+                <!-- Latte Crema Top -->
+                <ellipse cx="170" cy="145" rx="55" ry="12" fill="#C87D4B" />
+                <!-- Latte Art Rosetta Heart -->
+                <path d="M170 151 C158 143, 162 136, 170 141 C178 136, 182 143, 170 151 Z" fill="#FAF6F0" />
+                <!-- Saucer -->
+                <ellipse cx="170" cy="233" rx="72" ry="7" fill="#E5D5BE" />
+
+                <!-- Golden Flaky Croissant (Right) -->
+                <g transform="translate(245, 180)">
+                  <ellipse cx="62" cy="52" rx="64" ry="8" fill="#E5D5BE" />
+                  <path d="M18 45 C14 25, 34 12, 62 12 C90 12, 110 25, 106 45 C92 48, 32 48, 18 45 Z" fill="#DC9666" />
+                  <path d="M35 15 C32 28, 32 38, 36 46" stroke="#8F5027" stroke-width="3" stroke-linecap="round" fill="none"/>
+                  <path d="M62 12 C62 26, 62 38, 62 47" stroke="#8F5027" stroke-width="3" stroke-linecap="round" fill="none"/>
+                  <path d="M89 15 C92 28, 92 38, 88 46" stroke="#8F5027" stroke-width="3" stroke-linecap="round" fill="none"/>
+                </g>
+
+                <!-- Floating Coffee Beans -->
+                <g transform="translate(75, 110) rotate(-25)">
+                  <ellipse cx="0" cy="0" rx="11" ry="7" fill="#2C1E16" stroke="#DC9666" stroke-width="1.5"/>
+                  <path d="M-8 0 Q0 4 8 0" stroke="#DC9666" stroke-width="1.5" fill="none"/>
+                </g>
+                <g transform="translate(335, 115) rotate(20)">
+                  <ellipse cx="0" cy="0" rx="11" ry="7" fill="#2C1E16" stroke="#DC9666" stroke-width="1.5"/>
+                  <path d="M-8 0 Q0 -4 8 0" stroke="#DC9666" stroke-width="1.5" fill="none"/>
+                </g>
+              </svg>
+
+              <!-- Floating Roaster Badge -->
+              <div class="absolute top-4 left-4 bg-cream-50/95 backdrop-blur-sm px-3.5 py-2 rounded-xl shadow-md flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-sage-100 text-sage-700 flex items-center justify-center">
+                  <i class="fa-solid fa-fire-flame-curved"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-espresso-900">Roasted Fresh</p>
+                  <p class="text-[11px] text-espresso-700">Chikmagalur & Coorg Lots</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Café Metrics Strip -->
+            <div class="mt-4 grid grid-cols-3 gap-3 text-center">
+              <div class="bg-cream-100 rounded-2xl p-3 border border-cream-200">
+                <p class="font-serif font-bold text-lg text-espresso-900">4.9 ★</p>
+                <p class="text-xs text-espresso-700 font-medium">Guest Rating</p>
+              </div>
+              <div class="bg-cream-100 rounded-2xl p-3 border border-cream-200">
+                <p class="font-serif font-bold text-lg text-caramel-600">88+ Pts</p>
+                <p class="text-xs text-espresso-700 font-medium">SCA Grade Beans</p>
+              </div>
+              <div class="bg-cream-100 rounded-2xl p-3 border border-cream-200">
+                <p class="font-serif font-bold text-lg text-sage-700">7 AM</p>
+                <p class="text-xs text-espresso-700 font-medium">First Bake Daily</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. ABOUT US SECTION
+       ===================================================================== -->
+  <section id="about" class="py-20 lg:py-24 bg-cream-50 border-y border-cream-300/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header -->
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage-700 bg-sage-100 px-3.5 py-1.5 rounded-full">
+          Our Story & Craft
+        </span>
+        <h2 class="mt-4 font-serif font-bold text-3xl sm:text-4xl text-espresso-900 tracking-tight">
+          From Misty Estate Hills to Your Morning Cup
+        </h2>
+        <p class="mt-4 text-espresso-700 text-base sm:text-lg leading-relaxed">
+          Born in the heart of Chennai, Velvet Bean Roasters started with a simple obsession: honoring Indian coffee farmers while bringing slow, artisanal baking back to the neighborhood table.
+        </p>
+      </div>
+
+      <!-- Story + 3 Highlight Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+        
+        <!-- Left Story Block -->
+        <div class="lg:col-span-5 bg-espresso-900 text-cream-100 rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-caramel-500/20 text-caramel-400 flex items-center justify-center mb-6">
+              <i class="fa-solid fa-fire text-2xl"></i>
+            </div>
+            <h3 class="font-serif font-bold text-2xl text-white mb-4">The Velvet Roast Philosophy</h3>
+            <p class="text-cream-200 leading-relaxed mb-5 text-sm sm:text-base">
+              We partner directly with third-generation shade-grown estates in Chikmagalur and the Nilgiris. Every batch is roasted in small 15kg drums at our Alwarpet roastery to unlock natural notes of dark chocolate, roasted hazelnut, and wild berry.
+            </p>
+            <p class="text-cream-300 leading-relaxed text-sm sm:text-base">
+              Alongside our brew bar, our pastry kitchen ferments organic stone-ground flour for 36 hours to craft crisp croissants, country loaves, and seasonal tarts.
+            </p>
+          </div>
+
+          <div class="pt-6 mt-8 border-t border-cream-100/15 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-full bg-caramel-500 text-white font-serif font-bold flex items-center justify-center">
+              VB
+            </div>
+            <div>
+              <p class="font-semibold text-white text-sm">Meera & Karthik Rao</p>
+              <p class="text-xs text-caramel-400">Head Roaster & Executive Pastry Chef</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 3 Highlight Pillars -->
+        <div class="lg:col-span-7 flex flex-col justify-between gap-6">
+          
+          <!-- Pillar 1: Direct Trade Sourcing -->
+          <div class="bg-cream-100 rounded-3xl p-7 border border-cream-300/80 hover:border-caramel-500 transition-all flex flex-col sm:flex-row items-start gap-5">
+            <div class="w-14 h-14 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-hand-holding-seedling text-2xl"></i>
+            </div>
+            <div>
+              <h3 class="font-serif font-bold text-xl text-espresso-900 mb-2">Direct Trade Sourcing</h3>
+              <p class="text-espresso-700 text-sm leading-relaxed">
+                We pay 35% above fair-trade benchmarks directly to family-owned estates in Karnataka and Tamil Nadu, supporting biodiversity and regenerative shade farming.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pillar 2: Micro-Lot Roasting -->
+          <div class="bg-cream-100 rounded-3xl p-7 border border-cream-300/80 hover:border-caramel-500 transition-all flex flex-col sm:flex-row items-start gap-5">
+            <div class="w-14 h-14 rounded-2xl bg-caramel-500/15 text-caramel-700 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-temperature-high text-2xl"></i>
+            </div>
+            <div>
+              <h3 class="font-serif font-bold text-xl text-espresso-900 mb-2">Micro-Lot Roasting</h3>
+              <p class="text-espresso-700 text-sm leading-relaxed">
+                Precision-profiled in small batches every Tuesday and Friday, ensuring every espresso shot and pour-over is served within 14 days of peak degassing.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pillar 3: Zero-Waste Bakery -->
+          <div class="bg-cream-100 rounded-3xl p-7 border border-cream-300/80 hover:border-caramel-500 transition-all flex flex-col sm:flex-row items-start gap-5">
+            <div class="w-14 h-14 rounded-2xl bg-espresso-900/10 text-espresso-900 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-recycle text-2xl"></i>
+            </div>
+            <div>
+              <h3 class="font-serif font-bold text-xl text-espresso-900 mb-2">Zero-Waste Bakery</h3>
+              <p class="text-espresso-700 text-sm leading-relaxed">
+                Spent coffee grounds are composted for local urban gardens, and unsold evening breads are donated daily to Chennai community kitchens.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. INTERACTIVE MENU & SERVICES SECTION
+       ===================================================================== -->
+  <section id="menu" class="py-20 lg:py-24 bg-cream-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mx-auto text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-caramel-700 bg-caramel-500/15 px-3.5 py-1.5 rounded-full">
+          Menu & Café Experiences
+        </span>
+        <h2 class="mt-4 font-serif font-bold text-3xl sm:text-4xl text-espresso-900 tracking-tight">
+          Signature Brews, Bakes & Services
+        </h2>
+        <p class="mt-3 text-espresso-700 text-base sm:text-lg">
+          Filter by category to explore our seasonal menu, freshly baked viennoiserie, and specialty café services.
+        </p>
+      </div>
+
+      <!-- Interactive Category Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-12" role="tablist">
+        <button type="button" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl font-semibold text-sm bg-espresso-900 text-cream-50 shadow-sm transition-all">
+          All Offerings
+        </button>
+        <button type="button" data-filter="coffee" class="filter-btn px-5 py-2.5 rounded-xl font-semibold text-sm bg-cream-50 text-espresso-800 border border-cream-300 hover:bg-cream-200 transition-all">
+          Signature Coffee
+        </button>
+        <button type="button" data-filter="bakery" class="filter-btn px-5 py-2.5 rounded-xl font-semibold text-sm bg-cream-50 text-espresso-800 border border-cream-300 hover:bg-cream-200 transition-all">
+          Artisan Bakery
+        </button>
+        <button type="button" data-filter="services" class="filter-btn px-5 py-2.5 rounded-xl font-semibold text-sm bg-cream-50 text-espresso-800 border border-cream-300 hover:bg-cream-200 transition-all">
+          Café Services
+        </button>
+      </div>
+
+      <!-- 6 Cards Grid -->
+      <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        
+        <!-- Card 1: Signature Coffee -->
+        <div data-category="coffee" class="menu-card bg-cream-50 rounded-3xl p-7 border border-cream-300/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-caramel-500/15 text-caramel-700">Signature Coffee</span>
+              <span class="font-serif font-bold text-xl text-espresso-900">₹260</span>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-espresso-900 text-caramel-400 flex items-center justify-center mb-4">
+              <i class="fa-solid fa-mug-saucer text-xl"></i>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-espresso-900 mb-2">Cardamom & Jaggery Cortado</h3>
+            <p class="text-espresso-700 text-sm leading-relaxed mb-6">
+              Double ristretto pulled from our dark-roast Ratnagiri Estate blend, balanced with velvety steamed milk, organic palm jaggery, and crushed green cardamom.
+            </p>
+          </div>
+          <button type="button" onclick="openItemModal('cortado')" class="w-full py-3 px-4 rounded-xl bg-cream-200 hover:bg-espresso-900 text-espresso-900 hover:text-cream-50 font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+            View Details / Order
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Card 2: Signature Coffee -->
+        <div data-category="coffee" class="menu-card bg-cream-50 rounded-3xl p-7 border border-cream-300/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-caramel-500/15 text-caramel-700">Signature Coffee</span>
+              <span class="font-serif font-bold text-xl text-espresso-900">₹310</span>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-espresso-900 text-caramel-400 flex items-center justify-center mb-4">
+              <i class="fa-solid fa-flask text-xl"></i>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-espresso-900 mb-2">Nilgiri Barrel-Aged Cold Brew</h3>
+            <p class="text-espresso-700 text-sm leading-relaxed mb-6">
+              Steeped for 20 hours in chilled mineral water after resting in oak barrels, yielding rich notes of toasted vanilla, cacao nibs, and stone fruit.
+            </p>
+          </div>
+          <button type="button" onclick="openItemModal('coldbrew')" class="w-full py-3 px-4 rounded-xl bg-cream-200 hover:bg-espresso-900 text-espresso-900 hover:text-cream-50 font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+            View Details / Order
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Card 3: Artisan Bakery -->
+        <div data-category="bakery" class="menu-card bg-cream-50 rounded-3xl p-7 border border-cream-300/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-sage-100 text-sage-700">Artisan Bakery</span>
+              <span class="font-serif font-bold text-xl text-espresso-900">₹240</span>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-caramel-600 text-cream-50 flex items-center justify-center mb-4">
+              <i class="fa-solid fa-croissant text-xl"></i>
+              <i class="fa-solid fa-bread-slice text-xl"></i>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-espresso-900 mb-2">Twice-Baked Almond Croissant</h3>
+            <p class="text-espresso-700 text-sm leading-relaxed mb-6">
+              27-layer French cultured-butter croissant filled with house-made roasted almond frangipane, topped with toasted flakes and dusted confectioners' sugar.
+            </p>
+          </div>
+          <button type="button" onclick="openItemModal('croissant')" class="w-full py-3 px-4 rounded-xl bg-cream-200 hover:bg-espresso-900 text-espresso-900 hover:text-cream-50 font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+            View Details / Order
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Card 4: Artisan Bakery -->
+        <div data-category="bakery" class="menu-card bg-cream-50 rounded-3xl p-7 border border-cream-300/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-sage-100 text-sage-700">Artisan Bakery</span>
+              <span class="font-serif font-bold text-xl text-espresso-900">₹340</span>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-caramel-600 text-cream-50 flex items-center justify-center mb-4">
+              <i class="fa-solid fa-wheat-awn text-xl"></i>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-espresso-900 mb-2">Roasted Garlic & Rosemary Focaccia</h3>
+            <p class="text-espresso-700 text-sm leading-relaxed mb-6">
+              High-hydration 36-hour fermented sourdough slab baked with cold-pressed olive oil, confit garlic cloves, fresh garden rosemary, and flaky sea salt.
+            </p>
+          </div>
+          <button type="button" onclick="openItemModal('focaccia')" class="w-full py-3 px-4 rounded-xl bg-cream-200 hover:bg-espresso-900 text-espresso-900 hover:text-cream-50 font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+            View Details / Order
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Card 5: Café Services -->
+        <div data-category="services" class="menu-card bg-cream-50 rounded-3xl p-7 border border-cream-300/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-espresso-900/10 text-espresso-900">Café Services</span>
+              <span class="font-serif font-bold text-xl text-espresso-900">₹950</span>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-sage-700 text-cream-50 flex items-center justify-center mb-4">
+              <i class="fa-solid fa-box-open text-xl"></i>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-espresso-900 mb-2">Monthly Home Roaster Subscription</h3>
+            <p class="text-espresso-700 text-sm leading-relaxed mb-6">
+              Two 250g bags of freshly roasted single-origin beans (whole or custom ground for V60, AeroPress, or Espresso) delivered to your doorstep every month.
+            </p>
+          </div>
+          <button type="button" onclick="openItemModal('subscription')" class="w-full py-3 px-4 rounded-xl bg-cream-200 hover:bg-espresso-900 text-espresso-900 hover:text-cream-50 font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+            View Details / Order
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Card 6: Café Services -->
+        <div data-category="services" class="menu-card bg-cream-50 rounded-3xl p-7 border border-cream-300/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-espresso-900/10 text-espresso-900">Café Services</span>
+              <span class="font-serif font-bold text-xl text-espresso-900">₹1,499</span>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-sage-700 text-cream-50 flex items-center justify-center mb-4">
+              <i class="fa-solid fa-chalkboard-user text-xl"></i>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-espresso-900 mb-2">Weekend Pour-Over & Latte Art Lab</h3>
+            <p class="text-espresso-700 text-sm leading-relaxed mb-6">
+              Interactive 2-hour sensory brewing masterclass led by our SCA-certified baristas. Learn grind calibration, water chemistry, and silky micro-foam pouring.
+            </p>
+          </div>
+          <button type="button" onclick="openItemModal('workshop')" class="w-full py-3 px-4 rounded-xl bg-cream-200 hover:bg-espresso-900 text-espresso-900 hover:text-cream-50 font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+            View Details / Order
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. CATERING & EVENTS BANNER
+       ===================================================================== -->
+  <section id="catering" class="py-20 bg-espresso-900 text-cream-100 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="bg-espresso-800/80 border border-cream-100/15 rounded-3xl p-8 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <div class="lg:col-span-8 space-y-5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-caramel-500/20 text-caramel-400 text-xs font-bold uppercase tracking-wider">
+            <i class="fa-solid fa-sparkles"></i>
+            Bespoke Hospitality
+          </span>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-white leading-tight">
+            Bring the Velvet Bean Espresso Bar to Your Next Gathering
+          </h2>
+          <p class="text-cream-200 text-base leading-relaxed max-w-2xl">
+            From startup product launches and design studio offsites to intimate wedding brunches, our mobile espresso cart and custom artisan pastry boxes elevate every occasion.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="bg-espresso-950/60 p-4 rounded-2xl border border-cream-100/10">
+              <p class="font-serif font-bold text-caramel-400 text-base mb-1">Live Espresso Carts</p>
+              <p class="text-xs text-cream-300">Dedicated baristas & custom branded cups for 30–300 guests.</p>
+            </div>
+            <div class="bg-espresso-950/60 p-4 rounded-2xl border border-cream-100/10">
+              <p class="font-serif font-bold text-caramel-400 text-base mb-1">Curated Pastry Boxes</p>
+              <p class="text-xs text-cream-300">Assorted croissants, cruffins & sourdough tarts for teams.</p>
+            </div>
+            <div class="bg-espresso-950/60 p-4 rounded-2xl border border-cream-100/10">
+              <p class="font-serif font-bold text-caramel-400 text-base mb-1">Private Tasting Nights</p>
+              <p class="text-xs text-cream-300">Reserve our roastery lounge after hours for private events.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col items-stretch lg:items-end justify-center">
+          <div class="bg-cream-100 text-espresso-900 rounded-2xl p-6 w-full max-w-sm shadow-xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Custom Packages</p>
+            <h3 class="font-serif font-bold text-2xl mb-2">Planning an Event?</h3>
+            <p class="text-sm text-espresso-700 mb-5">
+              Share your guest count and preferred date—our events team replies within 4 hours.
+            </p>
+            <a href="#contact" onclick="preselectInquiry('Catering & Private Events')"
+              class="block w-full py-3.5 px-5 rounded-xl bg-caramel-600 hover:bg-caramel-700 text-white font-semibold text-sm text-center shadow transition">
+              Request Catering Quote
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. CUSTOMER REVIEWS, HOURS & RESERVATION / INQUIRY FORM
+       ===================================================================== -->
+  <section id="contact" class="py-20 lg:py-24 bg-cream-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Guest Testimonials Strip -->
+      <div class="mb-20">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-caramel-700 bg-caramel-500/15 px-3.5 py-1.5 rounded-full">
+            Guest Love
+          </span>
+          <h2 class="mt-4 font-serif font-bold text-3xl text-espresso-900">
+            Words From Our Regulars
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-cream-100 rounded-3xl p-7 border border-cream-300/80">
+            <div class="text-caramel-500 text-sm mb-3">★★★★★</div>
+            <p class="text-espresso-800 text-sm leading-relaxed italic mb-5">
+              "The Cardamom & Jaggery Cortado paired with a warm Almond Croissant is unmatched in Chennai. Quiet corners, great Wi-Fi, and baristas who genuinely care about the craft."
+            </p>
+            <p class="font-bold text-espresso-900 text-sm">— Ananya Subramanian</p>
+            <p class="text-xs text-espresso-700">Architect & Daily Regular</p>
+          </div>
+
+          <div class="bg-cream-100 rounded-3xl p-7 border border-cream-300/80">
+            <div class="text-caramel-500 text-sm mb-3">★★★★★</div>
+            <p class="text-espresso-800 text-sm leading-relaxed italic mb-5">
+              "We booked Velvet Bean's live espresso bar for our design conference. Every single attendee raved about the Nilgiri cold brew and flaky savoury danishes!"
+            </p>
+            <p class="font-bold text-espresso-900 text-sm">— Vikramaditya Nair</p>
+            <p class="text-xs text-espresso-700">Founder, Studio Kaveri</p>
+          </div>
+
+          <div class="bg-cream-100 rounded-3xl p-7 border border-cream-300/80">
+            <div class="text-caramel-500 text-sm mb-3">★★★★★</div>
+            <p class="text-espresso-800 text-sm leading-relaxed italic mb-5">
+              "Attended their Saturday Pour-Over Lab and finally understood how grind size changes sweetness. Their monthly bean subscription keeps my home mornings sorted."
+            </p>
+            <p class="font-bold text-espresso-900 text-sm">— Priya Venkatesh</p>
+            <p class="text-xs text-espresso-700">Home Brewer</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location Hours + Interactive Table Reservation Form -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Left Café Info -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-sage-700 bg-sage-100 px-3.5 py-1.5 rounded-full">
+            Visit & Reserve
+          </span>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-espresso-900 tracking-tight">
+            Pull Up a Chair at the Roastery
+          </h2>
+          <p class="text-espresso-700 text-base leading-relaxed">
+            Reserve a cozy booth for brunch, book a seat at our weekend brewing workshop, or place a custom bakery order.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-cream-200 text-espresso-900 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-location-dot text-caramel-600"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-espresso-900 text-sm">Flagship Roastery & Café</h4>
+                <p class="text-sm text-espresso-700">No. 18, Chamiers Road, Alwarpet, Chennai – 600018</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-cream-200 text-espresso-900 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-clock text-caramel-600"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-espresso-900 text-sm">Café & Bakery Hours</h4>
+                <p class="text-sm text-espresso-700">Mon – Fri: 7:30 AM – 10:30 PM</p>
+                <p class="text-sm text-espresso-700">Sat – Sun: 7:00 AM – 11:00 PM</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-cream-200 text-espresso-900 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-phone text-caramel-600"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-espresso-900 text-sm">Direct Desk</h4>
+                <p class="text-sm text-espresso-700">+91 44 2435 8890 • hello@velvetbeanroasters.in</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Reservation & Inquiry Form -->
+        <div class="lg:col-span-7">
+          <div class="bg-cream-100 rounded-3xl p-7 sm:p-10 border border-cream-300 shadow-sm">
+            
+            <form id="reservation-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="guestName" class="block text-sm font-semibold text-espresso-900 mb-2">Your Name *</label>
+                  <input type="text" id="guestName" required placeholder="e.g., Rohan Menon"
+                    class="w-full px-4 py-3.5 rounded-xl bg-cream-50 border border-cream-300 text-espresso-900 text-sm focus:outline-none focus:ring-2 focus:ring-caramel-500 focus:border-transparent transition" />
+                </div>
+                <div>
+                  <label for="guestEmail" class="block text-sm font-semibold text-espresso-900 mb-2">Email or Phone *</label>
+                  <input type="text" id="guestEmail" required placeholder="rohan@example.com / +91 98..."
+                    class="w-full px-4 py-3.5 rounded-xl bg-cream-50 border border-cream-300 text-espresso-900 text-sm focus:outline-none focus:ring-2 focus:ring-caramel-500 focus:border-transparent transition" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="inquiryType" class="block text-sm font-semibold text-espresso-900 mb-2">Booking / Inquiry Type *</label>
+                  <select id="inquiryType" required
+                    class="w-full px-4 py-3.5 rounded-xl bg-cream-50 border border-cream-300 text-espresso-900 text-sm focus:outline-none focus:ring-2 focus:ring-caramel-500 focus:border-transparent transition">
+                    <option value="Table Reservation">Table Reservation (Dine-In)</option>
+                    <option value="Custom Pastry / Bean Order">Custom Pastry / Bean Order</option>
+                    <option value="Weekend Brewing Workshop">Weekend Brewing Workshop</option>
+                    <option value="Catering & Private Events">Catering & Private Events</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="partySize" class="block text-sm font-semibold text-espresso-900 mb-2">Guests / Quantity</label>
+                  <input type="text" id="partySize" placeholder="e.g., 4 Guests • Saturday 10 AM"
+                    class="w-full px-4 py-3.5 rounded-xl bg-cream-50 border border-cream-300 text-espresso-900 text-sm focus:outline-none focus:ring-2 focus:ring-caramel-500 focus:border-transparent transition" />
+                </div>
+              </div>
+
+              <div>
+                <label for="specialNotes" class="block text-sm font-semibold text-espresso-900 mb-2">Special Notes or Dietary Preferences</label>
+                <textarea id="specialNotes" rows="3" placeholder="Window booth, oat milk preference, custom cake message..."
+                  class="w-full px-4 py-3.5 rounded-xl bg-cream-50 border border-cream-300 text-espresso-900 text-sm focus:outline-none focus:ring-2 focus:ring-caramel-500 focus:border-transparent transition"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full py-4 px-6 rounded-xl bg-espresso-900 hover:bg-caramel-600 text-cream-50 font-semibold text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                <span>Confirm Reservation / Request</span>
+                <i class="fa-solid fa-check text-sm"></i>
+              </button>
+            </form>
+
+            <!-- Instant Confirmation Feedback -->
+            <div id="form-confirmation" class="hidden text-center py-8 space-y-4">
+              <div class="w-16 h-16 mx-auto rounded-full bg-sage-100 text-sage-700 flex items-center justify-center text-3xl">
+                <i class="fa-solid fa-mug-hot"></i>
+              </div>
+              <h3 class="font-serif font-bold text-2xl text-espresso-900">We’re Warming Up the Espresso Machine!</h3>
+              <p id="confirmation-text" class="text-espresso-700 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+                Your request is confirmed. We look forward to hosting you at Velvet Bean Roasters.
+              </p>
+              <div class="pt-3">
+                <button type="button" id="new-booking-btn"
+                  class="px-6 py-3 rounded-xl bg-cream-50 border border-cream-300 hover:bg-cream-200 text-espresso-900 font-semibold text-sm transition">
+                  Make Another Booking
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. FOOTER WITH NEWSLETTER SIGNUP
+       ===================================================================== -->
+  <footer class="bg-espresso-950 text-cream-200 pt-16 pb-10 border-t border-espresso-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-espresso-800">
+        
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-caramel-600 text-cream-50 flex items-center justify-center">
+              <i class="fa-solid fa-mug-hot"></i>
+            </div>
+            <span class="font-serif font-bold text-xl text-white">Velvet Bean Roasters</span>
+          </div>
+          <p class="text-sm text-cream-300 max-w-sm leading-relaxed">
+            Small-batch specialty coffee roasters and artisan sourdough bakers dedicated to ethical Indian estates and warm community hospitality.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-espresso-800 hover:bg-caramel-600 text-cream-200 hover:text-white flex items-center justify-center transition-colors">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="#contact" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-espresso-800 hover:bg-caramel-600 text-cream-200 hover:text-white flex items-center justify-center transition-colors">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="#contact" aria-label="X Twitter" class="w-10 h-10 rounded-xl bg-espresso-800 hover:bg-caramel-600 text-cream-200 hover:text-white flex items-center justify-center transition-colors">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3">
+          <h4 class="font-serif font-bold text-white text-base mb-4">Explore</h4>
+          <ul class="space-y-2.5 text-sm text-cream-300">
+            <li><a href="#home" class="hover:text-caramel-400 transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-caramel-400 transition-colors">Our Roastery Story</a></li>
+            <li><a href="#menu" class="hover:text-caramel-400 transition-colors">Menu & Brew Bar</a></li>
+            <li><a href="#catering" class="hover:text-caramel-400 transition-colors">Catering & Events</a></li>
+            <li><a href="#contact" class="hover:text-caramel-400 transition-colors">Reserve a Table</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Signup -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="font-serif font-bold text-white text-base">Fresh Roast Alerts</h4>
+          <p class="text-sm text-cream-300">
+            Get notified when seasonal micro-lots drop and receive 15% off your first bag of beans.
+          </p>
+          <form id="newsletter-form" class="flex flex-col sm:flex-row gap-2 pt-1">
+            <input type="email" id="newsletter-email" required placeholder="Enter your email..."
+              class="flex-1 px-4 py-3 rounded-xl bg-espresso-800 border border-espresso-700 text-cream-50 placeholder-cream-300/60 text-sm focus:outline-none focus:ring-2 focus:ring-caramel-500" />
+            <button type="submit"
+              class="px-5 py-3 rounded-xl bg-caramel-600 hover:bg-caramel-500 text-white font-semibold text-sm transition shrink-0">
+              Join
+            </button>
+          </form>
+          <p id="newsletter-feedback" class="hidden text-xs text-caramel-400 font-medium pt-1">
+            Welcome to the Roaster’s Club! Check your inbox for your 15% brew code.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-300/70">
+        <p>&copy; 2026 Velvet Bean Roasters & Artisan Bakery. All rights reserved.</p>
+        <p>Crafted in Chennai • Single-Origin Specialty Coffee</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       INTERACTIVE ITEM DETAILS / ORDER MODAL
+       ===================================================================== -->
+  <div id="item-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-950/70 backdrop-blur-sm">
+    <div class="bg-cream-50 rounded-3xl max-w-lg w-full p-7 sm:p-8 shadow-2xl border border-cream-300 relative">
+      <button type="button" onclick="closeItemModal()" aria-label="Close modal"
+        class="absolute top-5 right-5 w-10 h-10 rounded-full bg-cream-200 hover:bg-cream-300 text-espresso-900 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-bold bg-caramel-500/15 text-caramel-700">
+          Category
+        </span>
+        <span id="modal-price" class="font-serif font-bold text-lg text-espresso-900">
+          ₹0
+        </span>
+      </div>
+
+      <h3 id="modal-title" class="font-serif font-bold text-2xl text-espresso-900 mb-3">
+        Item Title
+      </h3>
+      <p id="modal-desc" class="text-espresso-700 text-sm sm:text-base leading-relaxed mb-5">
+        Item description.
+      </p>
+
+      <div class="bg-cream-100 rounded-2xl p-4 mb-6 border border-cream-300/80">
+        <p class="text-xs font-bold uppercase tracking-wider text-espresso-700 mb-2">Tasting Notes & Craft Details</p>
+        <ul id="modal-notes" class="space-y-2 text-sm text-espresso-800">
+          <!-- Populated by JS -->
+        </ul>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a href="#contact" onclick="orderItemFromModal()"
+          class="flex-1 py-3.5 px-5 rounded-xl bg-espresso-900 hover:bg-caramel-600 text-cream-50 font-semibold text-sm text-center transition">
+          Pre-Order / Reserve Now
+        </a>
+        <button type="button" onclick="closeItemModal()"
+          class="py-3.5 px-5 rounded-xl bg-cream-200 hover:bg-cream-300 text-espresso-900 font-semibold text-sm transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT FOR NAVIGATION, FILTERING, MODAL & FORMS
+       ===================================================================== -->
+  <script>
+    // 1. Mobile Hamburger Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        mobileMenuIcon.classList.replace('fa-bars', 'fa-xmark');
+      } else {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+      }
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+      });
+    });
+
+    // 2. Interactive Menu Category Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selectedFilter = btn.getAttribute('data-filter');
+
+        // Update active button styles
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-espresso-900', 'text-cream-50', 'shadow-sm');
+          b.classList.add('bg-cream-50', 'text-espresso-800', 'border', 'border-cream-300');
+        });
+        btn.classList.remove('bg-cream-50', 'text-espresso-800', 'border', 'border-cream-300');
+        btn.classList.add('bg-espresso-900', 'text-cream-50', 'shadow-sm');
+
+        // Show/Hide matching cards
+        menuCards.forEach(card => {
+          const cardCategory = card.getAttribute('data-category');
+          if (selectedFilter === 'all' || cardCategory === selectedFilter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 3. Interactive Item Details Modal
+    const menuItemsData = {
+      cortado: {
+        category: 'Signature Coffee',
+        price: '₹260',
+        title: 'Cardamom & Jaggery Cortado',
+        inquiryType: 'Table Reservation',
+        desc: 'Our house signature warm beverage crafted with a 1:1 ratio of double ristretto and silky micro-foamed milk, lightly sweetened with unrefined Kolhapur jaggery and freshly ground green cardamom.',
+        notes: [
+          'Origin: Ratnagiri Estate, Chikmagalur (1,350 MASL)',
+          'Tasting Notes: Dark cocoa, warm spice, caramelized brown sugar',
+          'Available with whole dairy, oat milk, or house almond milk'
+        ]
+      },
+      coldbrew: {
+        category: 'Signature Coffee',
+        price: '₹310',
+        title: 'Nilgiri Barrel-Aged Cold Brew',
+        inquiryType: 'Table Reservation',
+        desc: 'Single-estate washed Arabica beans aged in charred oak barrels before undergoing a 20-hour slow cold extraction. Served over a crystal-clear hand-carved ice sphere.',
+        notes: [
+          'Origin: Kotagiri Hills, Nilgiris (1,800 MASL)',
+          'Tasting Notes: Toasted oak, vanilla bean, dried plum',
+          'Zero added sugar • Naturally sweet, low-acidity finish'
+        ]
+      },
+      croissant: {
+        category: 'Artisan Bakery',
+        price: '₹240',
+        title: 'Twice-Baked Almond Croissant',
+        inquiryType: 'Custom Pastry / Bean Order',
+        desc: 'Laminated over three days using 84% butterfat cultured butter, dipped in orange-blossom syrup, filled with rich roasted almond cream, and baked a second time until golden and crisp.',
+        notes: [
+          'Baked fresh in two waves: 7:30 AM and 3:30 PM daily',
+          'Contains tree nuts (almonds), dairy, and organic wheat',
+          'Available for individual dine-in or 6-piece gift boxes'
+        ]
+      },
+      focaccia: {
+        category: 'Artisan Bakery',
+        price: '₹340',
+        title: 'Roasted Garlic & Rosemary Focaccia',
+        inquiryType: 'Custom Pastry / Bean Order',
+        desc: 'Naturally leavened with our 9-year-old wild sourdough starter. Crisp golden crust with an airy, olive-oil-rich crumb studded with slow-roasted garlic cloves.',
+        notes: [
+          '100% Vegan • No commercial yeast or preservatives',
+          'Served warm with whipped herb butter or extra-virgin olive oil',
+          'Full trays available for pre-order 24 hours in advance'
+        ]
+      },
+      subscription: {
+        category: 'Café Services',
+        price: '₹950 / month',
+        title: 'Monthly Home Roaster Subscription',
+        inquiryType: 'Custom Pastry / Bean Order',
+        desc: 'Never run out of fresh specialty coffee at home. Receive two 250g bags of our rotating single-origin micro-lots roasted to order and shipped within 24 hours.',
+        notes: [
+          'Choose Whole Bean, V60 Pour-Over, French Press, or Espresso grind',
+          'Includes tasting cards & brewing recipe guides in every box',
+          'Pause, skip, or customize roast profiles anytime'
+        ]
+      },
+      workshop: {
+        category: 'Café Services',
+        price: '₹1,499 / seat',
+        title: 'Weekend Pour-Over & Latte Art Lab',
+        inquiryType: 'Weekend Brewing Workshop',
+        desc: 'Join our head roaster every Saturday at 4:00 PM for an intimate 6-person hands-on session covering manual V60 extraction, bloom control, and milk texturing.',
+        notes: [
+          'Duration: 2 Hours • All equipment & beans provided',
+          'Includes a complimentary 250g bag of house-roasted beans to take home',
+          'Beginner-friendly — no prior barista experience required'
+        ]
+      }
+    };
+
+    let selectedItemForBooking = null;
+    const itemModal = document.getElementById('item-modal');
+
+    function openItemModal(key) {
+      const item = menuItemsData[key];
+      if (!item) return;
+
+      selectedItemForBooking = item;
+      document.getElementById('modal-category').textContent = item.category;
+      document.getElementById('modal-price').textContent = item.price;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-desc').textContent = item.desc;
+
+      document.getElementById('modal-notes').innerHTML = item.notes
+        .map(note => `<li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-sage-600 mt-1 text-xs"></i><span>${note}</span></li>`)
+        .join('');
+
+      itemModal.classList.remove('hidden');
+      itemModal.classList.add('flex');
+    }
+
+    function closeItemModal() {
+      itemModal.classList.add('hidden');
+      itemModal.classList.remove('flex');
+    }
+
+    function orderItemFromModal() {
+      if (selectedItemForBooking) {
+        const inquirySelect = document.getElementById('inquiryType');
+        const notesField = document.getElementById('specialNotes');
+        if (inquirySelect) inquirySelect.value = selectedItemForBooking.inquiryType;
+        if (notesField) notesField.value = `Interested in: ${selectedItemForBooking.title} (${selectedItemForBooking.price})`;
+      }
+      closeItemModal();
+    }
+
+    function preselectInquiry(type) {
+      const inquirySelect = document.getElementById('inquiryType');
+      if (inquirySelect) inquirySelect.value = type;
+    }
+
+    itemModal.addEventListener('click', (e) => {
+      if (e.target === itemModal) closeItemModal();
+    });
+
+    // 4. Table Reservation / Inquiry Form Submission
+    const reservationForm = document.getElementById('reservation-form');
+    const formConfirmation = document.getElementById('form-confirmation');
+    const confirmationText = document.getElementById('confirmation-text');
+    const newBookingBtn = document.getElementById('new-booking-btn');
+
+    reservationForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      try {
+        const name = document.getElementById('guestName').value.trim();
+        const type = document.getElementById('inquiryType').value;
+        confirmationText.textContent = `Thank you, ${name}! Your "${type}" request has been received by our Alwarpet roastery desk. We will confirm shortly.`;
+        reservationForm.classList.add('hidden');
+        formConfirmation.classList.remove('hidden');
+      } catch (err) {
+        console.error('Reservation submission error:', err);
+      }
+    });
+
+    newBookingBtn.addEventListener('click', () => {
+      reservationForm.reset();
+      formConfirmation.classList.add('hidden');
+      reservationForm.classList.remove('hidden');
+    });
+
+    // 5. Newsletter Signup Feedback
+    const newsletterForm = document.getElementById('newsletter-form');
+    const newsletterFeedback = document.getElementById('newsletter-feedback');
+
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      newsletterForm.reset();
+      newsletterFeedback.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
